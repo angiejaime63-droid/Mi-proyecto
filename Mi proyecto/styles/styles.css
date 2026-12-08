@@ -1,3 +1,13 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Abel&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/*RESECT UNIVERSAL*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
 /*ESTILOS GENERALES*/
 
 /*PALETA DE COLORES*/
@@ -62,11 +72,17 @@ p {
 .menu-principal {
     background-color: var(--color-primario);
     padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 .menu-principal ul {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    gap: 20px;
+    align-items: center;
 }
 
 .menu-principal a {
@@ -77,41 +93,20 @@ p {
     font-weight: 600;
 }
 
-.menu-principal a:hover {
-    color: var(--color-acento);
-}
-
-/*SECCIONES Y CONTENIDO*/
-.seccion-principal {
-    background-color: #FFFFFF;
-    padding: 40px;
+.sección-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
     margin: 30px;
-    border-radius: 12px;
 }
 
-.articulo-principal {
-    background-color: var(--color-secundario);
-    padding: 25px;
-    margin-top: 25px;
-    border-radius: 10px;
-}
-/* PIE DE PAGINA */
-.pie-pagina {
-    background-color: var(--color-primario);
-    color: #FFFFFF;
-    text-align: center;
-    padding: 25px;
-    margin-top: 30px;
-}
+.articulo-principal{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    margin: 20px;
 
-.pie-pagina p {
-    color: #FFFFFF;
-    font-size: 16px;
 }
-
-.pie-pagina img {
-    width: 30px;
-    height: 30px;
-    margin: 8px;
-}
-
+ 
