@@ -81,6 +81,7 @@ p {
     margin: 0;
     padding: 0;
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     align-items: center;
 }
@@ -93,12 +94,29 @@ p {
     font-weight: 600;
 }
 
-.sección-principal {
-    display: flex;
-    flex-direction: column;
+
+.seccion-principal {
+    display: grid;
+    grid-template-areas:
+     "titulo"
+     "texto"
+     "articulo";
+    grid-template-columns: 1fr;
     gap: 20px;
     padding: 20px;
     margin: 30px;
+}
+
+.seccion-principal h2 {
+    grid-area: titulo;
+}
+
+.seccion-principal > p {
+    grid-area: texto;
+}
+
+.articulo-principal {
+    grid-area: articulo;
 }
 
 .articulo-principal{
@@ -109,4 +127,97 @@ p {
     margin: 20px;
 
 }
- 
+
+/* ADAPTACION PARA COMPUTADORAS */
+@media (min-width: 1024px)   {
+     .seccion-principal {
+        grid-template-areas:
+           "titulo titulo"
+           "texto articulo";
+      grid-template-columns: 1fr 1fr;
+     }
+
+  .seccion-galeria {
+        grid-template-areas:
+            "titulo titulo"
+            "imagen texto"
+            "articulo articulo";
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.menu-principal img {
+    max-width: 100px;
+    height: auto;
+}
+header> img {
+    max-width: 100%;
+    height: auto;
+    display:block;
+}
+
+
+/* ADAPTACION PARA CELULARES */
+@media (max-width: 600px) {
+    .menu-principal {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .menu-principal ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .menu-principal a {
+        font-size: 13px;
+    }
+}
+
+/* ADAPTACION PARA TABLETS */
+@media (min-width: 601px) and (max-width: 1023px) {
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* IMAGENES DEL PIE DE PAGINA */
+footer img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+/* GRID DE GALERIA */
+.seccion-galeria {
+    display: grid;
+    grid-template-areas:
+        "titulo"
+        "imagen"
+        "texto"
+        "articulo";3
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+.seccion-galeria h2 {
+    grid-area: titulo;
+}
+
+.seccion-galeria > img {
+    grid-area: imagen;
+}
+
+.seccion-galeria > p {
+    grid-area: texto;
+}
+
+.seccion-galeria article {
+    grid-area: articulo;
+}
